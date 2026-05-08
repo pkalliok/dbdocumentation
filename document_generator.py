@@ -102,6 +102,7 @@ def main():
     for i in koski_folders:
         generated_docs_list.append({'name': i, 'generation_time': generation_time})
         shutil.copytree('koski/documentation/tietokantaskeemat/'+ i, '/tmp/db_docs/' + i, dirs_exist_ok=True)
+    generated_docs_list.sort(key=lambda x: x['name'])
     loader = CachingFileLoader(location)
     template = loader.load_template('index.html.template')
     output = template.merge(locals())
